@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop - Pink Accessories</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f8bdcfab; }
+    header { background: #111; color: #f01996; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; }
+    nav a { color: white; text-decoration: none; margin: 0 1rem; }
+    nav a:hover { color: #d43785; }
+    .shop { padding: 2rem; text-align: center; }
+    .products { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; }
+
+    .product {
+      background: rgba(148, 8, 66, 0.85);
+      border-radius: 12px;
+      padding: 1rem;
+      width: 220px;
+      box-shadow: 0 4px 8px rgba(126, 32, 90, 0.2);
+      color: #fff;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+    .product img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+      transition: transform 0.3s ease;
+    }
+
+    /* ✨ الحركة البسيطة (Zoom in/out) */
+    .product:hover {
+      transform: scale(1.08);
+      box-shadow: 0 10px 20px rgba(126, 32, 90, 0.4);
+    }
+    .product:hover img {
+      transform: scale(1.05);
+    }
+
+    .btn {
+      background: #f879d8;
+      border: none;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: all 0.3s ease;
+    }
+    .btn:hover {
+      background: rgb(212, 164, 164);
+      color: #c25a7c;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Pink</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="shop">
+    <h2>Our Collection</h2>
+    <div class="products">
+      <div class="product">
+        <img src="ph1.jpg" alt="Necklace">
+        <h3>Elegant Necklace</h3>
+        <p>$4500</p>
+        <button class="btn add-to-cart">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="ph2.jpg" alt="Bracelet">
+        <h3>Gold Bracelet</h3>
+        <p>$3000</p>
+        <button class="btn add-to-cart">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="ph3.jpg" alt="Necklace">
+        <h3>Elegant Necklace</h3>
+        <p>$4500</p>
+        <button class="btn add-to-cart">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="ph4.jpg" alt="Bracelet">
+        <h3>Gold Bracelet</h3>
+        <p>$3000</p>
+        <button class="btn add-to-cart">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="ph5.jpg" alt="Necklace">
+        <h3>Elegant Necklace</h3>
+        <p>$45000</p>
+        <button class="btn add-to-cart">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="ph6.jpg" alt="Bracelet">
+        <h3>Diamond Bracelet</h3>
+        <p>$3000</p>
+        <button class="btn add-to-cart">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="ph7.jpg" alt="Necklace">
+        <h3>Elegant Necklace</h3>
+        <p>$4500</p>
+        <button class="btn add-to-cart">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="ph8.jpg" alt="Bracelet">
+        <h3>Gold Bracelet</h3>
+        <p>$3000</p>
+        <button class="btn add-to-cart">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="ph9.jpg" alt="Bracelet">
+        <h3>Diamond Bracelet</h3>
+        <p>$3000</p>
+        <button class="btn add-to-cart">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="ph10.jpg" alt="Necklace">
+        <h3>Elegant Necklace</h3>
+        <p>$4500</p>
+        <button class="btn add-to-cart">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="ph11.jpg" alt="Bracelet">
+        <h3>Elegant Bracelet</h3>
+        <p>$30000</p>
+        <button class="btn add-to-cart">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="ph12.jpg" alt="Bracelet">
+        <h3>Diamond Bracelet</h3>
+        <p>$8000</p>
+        <button class="btn add-to-cart">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="ph13.jpg" alt="Necklace">
+        <h3>Elegant Necklace</h3>
+        <p>$4750</p>
+        <button class="btn add-to-cart">Add to Cart</button>
+      </div>
+      <div class="product">
+        <img src="ph14.jpg" alt="Bracelet">
+        <h3>Elegant Bracelet</h3>
+        <p>$3089</p>
+        <button class="btn add-to-cart">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+  // استرجاع الكارت من localStorage أو يعمل Array جديد
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  document.querySelectorAll(".product").forEach(product => {
+    product.querySelector(".add-to-cart").addEventListener("click", () => {
+      let item = {
+        name: product.querySelector("h3").innerText,
+        price: product.querySelector("p").innerText,
+        image: product.querySelector("img").src
+      };
+
+      // إضافة المنتج للكارت
+      cart.push(item);
+      localStorage.setItem("cart", JSON.stringify(cart));
+
+      // تحويل لصفحة الكارت
+      window.location.href = "cart.html";
+    });
+  });
+</script>
+
+</body>
+</html>

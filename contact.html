@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #fabee8;
+      color: #333;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    body.loaded {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    header {
+      background: #111;
+      color: rgb(224, 185, 185);
+      padding: 15px;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 300px;
+      margin: 30px auto;
+      padding: 15px;
+      background: rgb(0, 0, 0);
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      color: #e0c4d2;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #f1e9e9;
+    }
+
+    label {
+      display: block;
+      margin: 9px 0 3px;
+      font-weight: bold;
+    }
+
+    input, textarea {
+      width: 90%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+
+    textarea {
+      resize: none;
+      height: 100px;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      background: #d688b8;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #99316a;
+    }
+
+    .back-btn {
+      margin-top: 15px;
+      background: #ac4d7d;
+    }
+
+    .back-btn:hover {
+      background: hsl(318, 55%, 68%);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h2>Contact Us</h2>
+  </header>
+
+  <div class="container">
+    <h1>Get in Touch</h1>
+    <form onsubmit="submitForm(event)">
+      <label for="name">Your Name</label>
+      <input type="text" id="name" required>
+
+      <label for="email">Your Email</label>
+      <input type="email" id="email" required>
+
+      <label for="message">Message</label>
+      <textarea id="message" required></textarea>
+
+      <button type="submit">Send Message</button>
+    </form>
+    <button class="back-btn" onclick="goHome()">Back to Home</button>
+  </div>
+
+  <script>
+    // Page load animation
+    window.addEventListener("load", () => {
+      document.body.classList.add("loaded");
+    });
+
+    function submitForm(event) {
+      event.preventDefault();
+      alert("Thank you for contacting us! We will reply soon.");
+    }
+
+    function goHome() {
+      document.body.classList.remove("loaded");
+      setTimeout(() => {
+        window.location.href = "index.html"; // Link back to home
+      }, 500);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f5dfdf;
+      color: #333;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    body.loaded {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+  header {
+  background: #111;
+  color: #f01996;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between; /* يخلي اللوجو شمال واللينكات يمين */
+  align-items: center;
+}
+
+    nav a { color: white; text-decoration: none; margin: 0 1rem; }
+    nav a:hover { color: #d43785; }
+
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      background: rgb(241, 111, 187);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #e2137b;
+    }
+
+    p {
+      line-height: 1.8;
+      margin-bottom: 20px;
+      color: #ffffff;
+    }
+
+    button {
+      padding: 10px 20px;
+      background: #d83983;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background: #ce90a2;
+    }
+  </style>
+</head>
+<body>
+  <header>
+
+  <h1>Pink</h1> 
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+
+  <div class="container">
+    <h1>Who We Are</h1>
+    <p>
+      We are a brand specialized in creating stylish and modern accessories, 
+      designed to highlight your personality with unique pieces of high quality and affordable prices.
+    </p>
+    <p>
+      Our mission is to deliver trendy products that suit all tastes while maintaining quality 
+      and paying attention to the finest details.
+    </p>
+
+    <button onclick="goHome()">Back to Home</button>
+  </div>
+
+  <script>
+    // Page load animation
+    window.addEventListener("load", () => {
+      document.body.classList.add("loaded");
+    });
+
+    function goHome() {
+      document.body.classList.remove("loaded");
+      setTimeout(() => {
+        window.location.href = "index.html"; // Go back to homepage
+      }, 500);
+    }
+  </script>
+</body>
+</html>
